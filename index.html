@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift a Place: Symbolic Location Gifting and Personalized Certificates</title>
+  <meta name="description" content="Symbolically register a meaningful landmark, cafe, or destination in your name or a loved one's name with an official verified certificate sheet.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@600&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#how-it-works">Skip to registry</a>
+
+  <!-- Left Slide-Out Navigation Drawer & Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="site-drawer" class="nav-drawer" aria-label="Site navigation drawer" aria-hidden="true" hidden>
+    <div class="drawer-header">
+      <a href="#top" class="brand drawer-brand" aria-label="Gift a Place home">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+          <circle cx="18" cy="18" r="16.5" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="1.5"/>
+          <path d="M18 8C13.8 8 10.5 11.3 10.5 15.4C10.5 20.8 18 28 18 28C18 28 25.5 20.8 25.5 15.4C25.5 11.3 22.2 8 18 8Z" fill="var(--color-accent)"/>
+          <circle cx="18" cy="15.2" r="3" fill="var(--color-paper)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Gift a Place</span>
+          <span class="brand-sub">Symbolic registry</span>
+        </span>
+      </a>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Primary drawer menu">
+      <a href="#halo-hero" class="drawer-link">Showcase intro</a>
+      <a href="#how-it-works" class="drawer-link">How it works</a>
+      <a href="#register" class="drawer-link">Explore and register</a>
+      <a href="#occasions" class="drawer-link">Occasions</a>
+      <a href="#editions" class="drawer-link">Editions and pricing</a>
+      <a href="#verify" class="drawer-link">Verify certificate</a>
+      <a href="#faq" class="drawer-link">Common questions</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="#register" class="btn btn--primary btn-block drawer-cta">Find and register a place</a>
+      <a href="#verify" class="btn btn--secondary btn-block drawer-cta">Verify a certificate</a>
+      <p class="drawer-note">Symbolic keepsake records celebrating meaningful geographical places worldwide.</p>
+    </div>
+  </aside>
+
+  <!-- Scrolled Persistent Header (Left Hamburger + Centered Logo + CTA) -->
+  <header id="sticky-header" class="sticky-header" aria-label="Sticky site header">
+    <div class="sticky-bar-inner">
+      <button type="button" class="hamburger-btn js-open-drawer" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <a href="#top" class="brand sticky-logo" aria-label="Gift a Place home">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="26" height="26" aria-hidden="true">
+          <circle cx="18" cy="18" r="16.5" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="1.5"/>
+          <path d="M18 8C13.8 8 10.5 11.3 10.5 15.4C10.5 20.8 18 28 18 28C18 28 25.5 20.8 25.5 15.4C25.5 11.3 22.2 8 18 8Z" fill="var(--color-accent)"/>
+          <circle cx="18" cy="15.2" r="3" fill="var(--color-paper)"/>
+        </svg>
+        <span class="brand-name">Gift a Place</span>
+      </a>
+
+      <a href="#register" class="btn btn--primary btn-sm sticky-cta">Reserve a place</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         HERO SECTION (Preserved untouched per user instruction)
+         ================================================================ -->
+    <section id="halo-hero" class="hrh-root" aria-label="Gift a Place 3D Showcase">
+      <div id="hrh-scene" class="hrh-scene" aria-hidden="true">
+        <div id="hrh-sky" class="hrh-sky"></div>
+        <div id="hrh-cover" class="hrh-cover"></div>
+        <canvas id="hrh-canvas" class="hrh-canvas"></canvas>
+      </div>
+
+      <div class="hrh-ui">
+        <h1 id="hrh-mark" class="hrh-mark" aria-label="Gift a Place">
+          <svg id="hrh-mark-icon" class="hrh-mark-icon" viewBox="0 0 36 36" width="26" height="26" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" fill="#FFE5EC" stroke="#720026" stroke-width="1.5"/>
+            <path d="M18 8C13.8 8 10.5 11.3 10.5 15.4C10.5 20.8 18 28 18 28C18 28 25.5 20.8 25.5 15.4C25.5 11.3 22.2 8 18 8Z" fill="#720026"/>
+            <circle cx="18" cy="15.2" r="3.1" fill="#FFF9F5"/>
+          </svg>
+          <span aria-hidden="true"><i data-l="">G</i></span><span aria-hidden="true"><i data-l="">i</i></span><span aria-hidden="true"><i data-l="">f</i></span><span aria-hidden="true"><i data-l="">t</i></span><span aria-hidden="true"><i data-l="">&nbsp;</i></span><span aria-hidden="true"><i data-l="">a</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">&nbsp;</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">P</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">l</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">a</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">c</i></span><span aria-hidden="true" data-xw="" style="max-width:0"><i data-x="" style="transform:translateY(110%)">e</i></span><span aria-hidden="true"><i data-l="">.</i></span>
+        </h1>
+
+        <div id="hrh-count" class="hrh-count" aria-hidden="true" style="opacity:0">
+          <small>Loading destinations</small>
+          <span class="hrh-digits">
+            <span class="hrh-col"><b data-c=""><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></b></span>
+            <span class="hrh-col"><b data-c=""><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></b></span>
+            <span class="hrh-col"><b data-c=""><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></b></span>
+            <span class="hrh-pct">%</span>
+          </span>
+        </div>
+
+        <nav id="hrh-nav" class="hrh-nav" aria-label="Hero Navigation">
+          <button type="button" id="hero-menu-btn" class="hamburger-btn js-open-drawer" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <button type="button" id="hrh-replay-btn" class="hrh-replay-btn" data-n="" style="visibility:hidden">Replay &#8634;</button>
+        </nav>
+
+        <div id="hrh-bar" class="hrh-bar">
+          <p class="hrh-head">
+            <span class="hrh-line">
+              <span data-line="" style="transform:translateY(105%)">
+                Turn <a href="#register" class="hrh-u" data-u="">iconic landmarks<sup>&#8599;</sup></a>, <a href="#occasions" class="hrh-u" data-u="">romantic cafés<sup>&#8599;</sup></a> and <a href="#register" class="hrh-u" data-u="">dream coasts<sup>&#8599;</sup></a>
+              </span>
+            </span>
+            <span class="hrh-line">
+              <span data-line="" style="transform:translateY(105%)">
+                into symbolic gifts for <a href="#register" class="hrh-u" data-u="">loved ones<sup>&#8599;</sup></a>. Or <a href="#verify" class="hrh-u" data-u="">verify a place<sup>&#8599;</sup></a>.
+              </span>
+            </span>
+          </p>
+          <div class="hrh-stats">
+            <div class="hrh-stat" data-s="" style="opacity:0">
+              <b>0+</b>
+              <small>Destinations</small>
+            </div>
+            <div class="hrh-stat" data-s="" style="opacity:0">
+              <b>0.0K</b>
+              <small>Places Gifted</small>
+            </div>
+            <div class="hrh-stat" data-s="" style="opacity:0">
+              <b>0%</b>
+              <small>Verified IDs</small>
+            </div>
+          </div>
+        </div>
+        <span class="hrh-sr">180+ Destinations, 24.8K Places Gifted, 100% Verified IDs</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 1: FURROW SPLIT — READY WHEN THE MOMENT CALLS
+         ================================================================ -->
+    <section id="how-it-works" class="furrow-band furrow-band--alt" aria-labelledby="how-heading">
+      <div class="container furrow-split">
+        <div class="split-copy">
+          <h2 id="how-heading">Ready when the moment calls</h2>
+          <p class="lead">Three symbolic records behind every place, logged cleanly and ready to verify.</p>
+
+          <dl class="ruled ritual-list">
+            <div class="ritual-row">
+              <dt><span class="marker" aria-hidden="true">&#9679;</span> Survey selection</dt>
+              <dd>Check a landmark, neighbourhood cafe or custom map coordinate before claiming.</dd>
+            </div>
+            <div class="ritual-row">
+              <dt><span class="marker" aria-hidden="true">&#9670;</span> Keepsake entry</dt>
+              <dd>Record the honoree, occasion, story, photograph and sheet style.</dd>
+            </div>
+            <div class="ritual-row">
+              <dt><span class="marker" aria-hidden="true">&#9650;</span> Registry sheet</dt>
+              <dd>Download an instant digital record or order an archival framed print.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="notebook-well" aria-label="Example registry notebook entry and printed sheet">
+          <div class="specimen-pair">
+            <!-- Waterproof Notebook Entry Card -->
+            <article class="entry specimen-entry">
+              <header class="entry-head">
+                <div class="entry-meta-row">
+                  <span class="entry-kind"><span class="marker-accent" aria-hidden="true">&#9670;</span> Entry</span>
+                  <time datetime="2026-10-14">Wed 14 Oct</time>
+                </div>
+                <p class="entry-clock num">17:05</p>
+              </header>
+              <div class="entry-cells">
+                <div class="entry-cell">
+                  <span class="cell-label">Place</span>
+                  <span class="cell-value">Bow Bridge</span>
+                </div>
+                <div class="entry-cell">
+                  <span class="cell-label">Region</span>
+                  <span class="cell-value">New York</span>
+                </div>
+                <div class="entry-cell">
+                  <span class="cell-label">Occasion</span>
+                  <span class="cell-value">5th Anniversary</span>
+                </div>
+                <div class="entry-cell">
+                  <span class="cell-label">Honoree</span>
+                  <span class="cell-value">Clara &amp; Julian</span>
+                </div>
+              </div>
+              <div class="entry-foot">
+                <span class="status-tag is-green">In the book</span>
+                <a href="#register" class="btn btn--primary btn-block">Open in studio</a>
+              </div>
+            </article>
+
+            <!-- Printed Export Sheet -->
+            <article class="sheet specimen-sheet">
+              <header class="sheet-head">
+                <h3>Registry record</h3>
+                <p class="sheet-sub num">Bow Bridge, reference GAP-2026-8419</p>
+              </header>
+
+              <div class="sheet-group">
+                <p class="sheet-group-title">Recent keepsakes</p>
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Place</th>
+                      <th>Occasion</th>
+                      <th>ID</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">14 Oct</td>
+                      <td>Bow Bridge</td>
+                      <td>Anniversary</td>
+                      <td class="num">8419</td>
+                    </tr>
+                    <tr>
+                      <td class="num">03 Sep</td>
+                      <td>Trevi Steps</td>
+                      <td>Wedding</td>
+                      <td class="num">3092</td>
+                    </tr>
+                    <tr>
+                      <td class="num">18 Nov</td>
+                      <td>Jules Verne</td>
+                      <td>Milestone</td>
+                      <td class="num">5174</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sheet-group">
+                <p class="sheet-group-title">Coordinates logged</p>
+                <div class="ledger-line">
+                  <span>Bow Bridge</span>
+                  <span class="num">40.7758&deg; N</span>
+                </div>
+                <div class="ledger-line">
+                  <span>Oia Cliffside</span>
+                  <span class="num">36.4618&deg; N</span>
+                </div>
+              </div>
+
+              <footer class="sheet-foot">
+                <span class="status-tag is-green">Portal verified</span>
+                <span class="num sheet-date">14 Oct 17:05</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: SURVEY MAP, AVAILABILITY & NOTEBOOK STUDIO (#register)
+         ================================================================ -->
+    <section id="register" class="furrow-band" aria-labelledby="register-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="register-heading">The day on the map</h2>
+          <p class="lead">Search any place or click the survey to pin exact coordinates and inspect its registration status.</p>
+        </div>
+
+        <!-- Survey Controls -->
+        <div class="survey-controls">
+          <form id="location-search-form" class="search-form" novalidate>
+            <div class="field-box search-field-box">
+              <label for="location-search-input">Place, cafe or landmark</label>
+              <input
+                id="location-search-input"
+                type="text"
+                placeholder="Eiffel Tower, Dubai Mall or your local bistro"
+                autocomplete="off"
+              >
+            </div>
+            <button type="submit" class="btn btn--primary">Check place</button>
+          </form>
+
+          <div class="seg" role="group" aria-label="Filter places by category">
+            <button type="button" class="pill is-active" data-category="all">All places</button>
+            <button type="button" class="pill" data-category="Landmark">Landmarks</button>
+            <button type="button" class="pill" data-category="Restaurant">Cafes and dining</button>
+            <button type="button" class="pill" data-category="Destination">Destinations</button>
+            <button type="button" class="pill" data-category="Shopping">Culture and retail</button>
+          </div>
+        </div>
+
+        <!-- Map Canvas + Entry Inspector -->
+        <div class="map-workspace">
+          <div class="survey-map-frame">
+            <div class="map-toolbar">
+              <span class="map-hint">Click any pin or anywhere on the survey to drop a pin</span>
+              <span id="live-coord-readout" class="coord-readout num">48.8584&deg; N, 2.2945&deg; E</span>
+            </div>
+
+            <div class="map-stage" id="map-stage">
+              <!-- Procedural Furrow Contour + Fold Crease Canvas -->
+              <canvas id="survey-terrain-canvas" class="survey-terrain-canvas" aria-hidden="true"></canvas>
+
+              <!-- Interactive Equirectangular Survey Overlay -->
+              <svg id="world-map-svg" viewBox="0 0 1000 500" role="img" aria-label="Interactive world survey map for selecting a symbolic location">
+                <g stroke="var(--color-grid-strong)" stroke-width="0.9" opacity="0.7">
+                  <line x1="0" y1="83.3" x2="1000" y2="83.3"/>
+                  <line x1="0" y1="166.7" x2="1000" y2="166.7"/>
+                  <line x1="0" y1="250" x2="1000" y2="250" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="333.3" x2="1000" y2="333.3"/>
+                  <line x1="0" y1="416.7" x2="1000" y2="416.7"/>
+                  <line x1="166.7" y1="0" x2="166.7" y2="500"/>
+                  <line x1="333.3" y1="0" x2="333.3" y2="500"/>
+                  <line x1="500" y1="0" x2="500" y2="500" stroke-dasharray="4 4"/>
+                  <line x1="666.7" y1="0" x2="666.7" y2="500"/>
+                  <line x1="833.3" y1="0" x2="833.3" y2="500"/>
+                </g>
+
+                <!-- Landmasses in Furrow contour & sienna ink -->
+                <g class="continents" fill="var(--color-paper-2)" fill-opacity="0.56" stroke="var(--color-contour)" stroke-width="1.2" stroke-linejoin="round">
+                  <path d="M39 69 L67 53 L153 56 L236 61 L322 83 L353 119 L294 136 L278 181 L252 178 L231 178 L258 192 L281 225 L268 228 L239 208 L208 197 L175 161 L153 114 L108 94 L78 83 Z"/>
+                  <path d="M356 83 L383 69 L444 36 L403 19 L311 33 L350 58 Z"/>
+                  <path d="M283 225 L328 222 L403 267 L381 314 L344 358 L314 400 L294 394 L303 300 L275 256 Z"/>
+                  <path d="M483 111 L486 89 L504 106 L497 110 Z"/>
+                  <path d="M475 147 L475 131 L489 117 L525 92 L514 78 L544 58 L578 53 L667 61 L642 128 L583 136 L567 144 L556 132 L544 144 L533 133 L522 128 L506 136 L486 150 Z"/>
+                  <path d="M475 153 L528 147 L589 164 L642 217 L614 256 L597 319 L550 344 L539 300 L525 239 L483 233 L453 208 L456 189 Z"/>
+                  <path d="M622 319 L639 283 L631 319 Z"/>
+                  <path d="M575 139 L625 131 L667 61 L694 56 L833 47 L994 67 L950 94 L908 119 L867 131 L853 147 L836 164 L803 217 L789 247 L778 214 L744 189 L714 228 L700 194 L672 181 L653 181 L664 189 L622 214 L597 172 Z"/>
+                  <path d="M861 164 L878 153 L892 144 L900 128 L886 136 L869 153 Z"/>
+                  <path d="M767 236 L817 272 L811 278 L761 242 Z"/>
+                  <path d="M806 247 L828 233 L825 258 L803 256 Z"/>
+                  <path d="M817 311 L864 283 L894 281 L919 344 L903 356 L856 336 L819 344 Z"/>
+                  <path d="M981 347 L992 356 L964 378 L958 369 Z"/>
+                </g>
+
+                <!-- Curated Location Pins Layer -->
+                <g id="map-pins-layer"></g>
+
+                <!-- Selected Custom Pin Layer -->
+                <g id="custom-pin-layer" hidden display="none">
+                  <circle id="custom-pin-pulse" cx="0" cy="0" r="14" fill="var(--color-accent)" fill-opacity="0.28"/>
+                  <circle id="custom-pin-dot" cx="0" cy="0" r="6" fill="var(--color-accent)" stroke="var(--color-ink)" stroke-width="2"/>
+                </g>
+              </svg>
+
+              <div class="map-legend" aria-hidden="true">
+                <span><i class="legend-shape is-disc"></i> Landmark</span>
+                <span><i class="legend-shape is-diamond"></i> Cafe or dining</span>
+                <span><i class="legend-shape is-triangle"></i> Destination</span>
+                <span><i class="legend-shape is-selected"></i> Selected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Entry Inspector & Places Directory -->
+          <aside class="map-sidebar" aria-label="Selected location record and directory">
+            <div id="availability-banner" class="entry status-banner status-success" role="status" aria-live="polite">
+              <div class="entry-head">
+                <h3 id="selected-place-title" class="entry-place-head">Eiffel Tower Esplanade</h3>
+                <div class="entry-meta-row">
+                  <span id="selected-category-tag" class="entry-kind">Landmark</span>
+                  <span id="status-pill" class="status-tag is-green">Available</span>
+                </div>
+              </div>
+              <div class="entry-cells">
+                <div class="entry-cell entry-cell--wide">
+                  <span class="cell-label">Coordinates</span>
+                  <span id="selected-place-meta" class="cell-value num">Paris, France / 48.8584&deg; N, 2.2945&deg; E</span>
+                </div>
+              </div>
+              <p id="selected-place-note" class="place-note">
+                This location is open for symbolic registration in your name or a loved one&rsquo;s name.
+              </p>
+            </div>
+
+            <div id="custom-place-rename" class="custom-rename" hidden>
+              <div class="inline-field">
+                <div class="field-box">
+                  <label for="custom-place-name-input">Name this spot</label>
+                  <input id="custom-place-name-input" type="text" placeholder="Sunset Point Cafe">
+                </div>
+                <button type="button" id="apply-custom-name-btn" class="btn">Apply</button>
+              </div>
+            </div>
+
+            <div class="directory-wrap">
+              <div class="directory-header">
+                <h3>Surveyed places</h3>
+                <span id="places-count" class="count-tag num">12</span>
+              </div>
+              <ul id="places-list" class="ruled places-list"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Personalization Notebook Studio -->
+        <div class="studio-grid">
+          <form id="registration-form" class="studio-form" novalidate>
+            <div class="form-head">
+              <h3>Write the registry entry</h3>
+              <p>Fields appear live on the exported sheet beside the form.</p>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="alert" hidden></div>
+
+            <div class="field-group">
+              <span class="field-caption">Registered for</span>
+              <div class="seg seg-two" role="radiogroup" aria-label="Registration recipient type">
+                <label class="seg-choice">
+                  <input type="radio" name="regFor" value="loved-one" checked>
+                  <span>A loved one</span>
+                </label>
+                <label class="seg-choice">
+                  <input type="radio" name="regFor" value="self">
+                  <span>My own name</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-box">
+                <label for="honoree-name" id="honoree-label">Recipient name <span class="req">*</span></label>
+                <input id="honoree-name" name="honoreeName" type="text" placeholder="Sophia Alverez" maxlength="55" required>
+              </div>
+              <div class="field-box" id="gifter-field-wrap">
+                <label for="gifter-name">Gifted by</label>
+                <input id="gifter-name" name="gifterName" type="text" placeholder="Daniel" maxlength="45">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-box">
+                <label for="occasion-select">Occasion</label>
+                <select id="occasion-select" name="occasion">
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Engagement">Engagement</option>
+                  <option value="Travel Memory">Travel memory</option>
+                  <option value="Milestone">Life milestone</option>
+                  <option value="Just Because">Just because</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="memory-title">Entry title <span class="req">*</span></label>
+                <input id="memory-title" name="memoryTitle" type="text" value="Where Our Story Began" maxlength="65" required>
+              </div>
+            </div>
+
+            <div class="field-box field-box--tall">
+              <div class="label-between">
+                <label for="memory-description">Dedication note <span class="req">*</span></label>
+                <span id="char-count" class="char-count num">58 / 180</span>
+              </div>
+              <textarea id="memory-description" name="memoryDescription" rows="3" maxlength="180" required>Under the evening lights, a quiet promise turned into our favorite place on earth.</textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-caption">Memory photograph (optional)</span>
+              <div class="photo-controls">
+                <label class="btn btn-sm" for="photo-upload">Upload photo</label>
+                <input id="photo-upload" type="file" accept="image/*" class="visually-hidden">
+                <button type="button" class="btn btn-sm" data-preset="paris">Evening skyline</button>
+                <button type="button" class="btn btn-sm" data-preset="coast">Coastal horizon</button>
+                <button type="button" id="clear-photo-btn" class="btn btn-sm btn-danger-ghost" hidden>Remove</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-caption">Sheet style</span>
+              <div class="seg seg-three" role="radiogroup" aria-label="Certificate template design">
+                <label class="seg-choice">
+                  <input type="radio" name="template" value="ivory" checked>
+                  <span>Manila record</span>
+                </label>
+                <label class="seg-choice">
+                  <input type="radio" name="template" value="blush">
+                  <span>Warm field</span>
+                </label>
+                <label class="seg-choice">
+                  <input type="radio" name="template" value="botanical">
+                  <span>Survey ledger</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-caption">Edition</span>
+              <div class="edition-options" role="radiogroup" aria-label="Certificate edition">
+                <label class="edition-choice">
+                  <input type="radio" name="edition" value="digital" checked>
+                  <span class="edition-info">
+                    <strong>Digital record sheet</strong>
+                    <span>Instant download and verification code</span>
+                  </span>
+                  <span class="edition-price num">$19</span>
+                </label>
+                <label class="edition-choice">
+                  <input type="radio" name="edition" value="framed">
+                  <span class="edition-info">
+                    <strong>Printed and framed sheet</strong>
+                    <span>Cotton archival print, wood frame and code</span>
+                  </span>
+                  <span class="edition-price num">$59</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-registration-btn" class="btn btn--primary btn-block">
+              Record symbolic entry (<span id="submit-price" class="num">$19</span>)
+            </button>
+          </form>
+
+          <!-- Live Sheet Preview & Issued Record -->
+          <div class="preview-column">
+            <div class="preview-header">
+              <span>Live registry sheet</span>
+              <span id="preview-template-label" class="status-tag">Manila record</span>
+            </div>
+
+            <div class="notebook-well notebook-well--preview">
+              <article id="certificate-preview" class="sheet certificate tpl-ivory" aria-label="Live personalized certificate preview">
+                <div class="sheet-crease" aria-hidden="true"></div>
+                <header class="cert-top-row">
+                  <span class="cert-brand">Gift a Place</span>
+                  <span id="cert-occasion-pill" class="status-tag is-green">Anniversary</span>
+                </header>
+
+                <p class="cert-super">Symbolic location certificate</p>
+                <h3 id="cert-title-out" class="cert-title">Where Our Story Began</h3>
+
+                <div class="cert-photo-frame" id="cert-photo-frame" hidden></div>
+
+                <div class="cert-ledger">
+                  <div class="cert-ledger-row">
+                    <span>Honoree</span>
+                    <strong id="cert-honoree-out">Sophia Alverez</strong>
+                  </div>
+                  <div class="cert-ledger-row">
+                    <span>Registered place</span>
+                    <strong id="cert-place-out">Eiffel Tower Esplanade</strong>
+                  </div>
+                  <div class="cert-ledger-row">
+                    <span>Coordinates</span>
+                    <strong id="cert-coords-out" class="num">Paris, France, 48.8584&deg; N, 2.2945&deg; E</strong>
+                  </div>
+                  <div class="cert-ledger-row">
+                    <span id="cert-by-label">Gifted by</span>
+                    <strong id="cert-by-out">Daniel</strong>
+                  </div>
+                </div>
+
+                <blockquote id="cert-desc-out" class="cert-desc">
+                  &ldquo;Under the evening lights, a quiet promise turned into our favorite place on earth.&rdquo;
+                </blockquote>
+
+                <footer class="cert-footer-row">
+                  <span class="status-tag is-green">Active format</span>
+                  <span class="cert-id-wrap">
+                    <span class="cert-meta-k">Reference</span>
+                    <span class="num cert-id-val" id="cert-id-out">Pending ID</span>
+                  </span>
+                </footer>
+              </article>
+
+              <div id="issued-panel" class="issued-panel" hidden>
+                <div class="issued-head">
+                  <h4>Entry recorded in the book</h4>
+                  <p>Verification ID <strong id="issued-id-text" class="num"></strong> is active in the lookup ledger below.</p>
+                </div>
+                <div class="issued-actions">
+                  <button type="button" id="download-cert-btn" class="btn btn--primary btn-sm">Download PNG sheet</button>
+                  <button type="button" id="jump-verify-btn" class="btn btn--secondary btn-sm">Inspect in lookup</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: OCCASIONS LEDGER (#occasions)
+         ================================================================ -->
+    <section id="occasions" class="furrow-band furrow-band--alt" aria-labelledby="occasions-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="occasions-heading">Places kept in the book</h2>
+          <p class="lead">Select a sample holding to load its coordinates and occasion into the studio.</p>
+        </div>
+
+        <div class="ruled occasions-grid">
+          <button type="button" class="occasion-card" data-preset-place="eiffel" data-preset-occasion="Engagement" data-preset-title="The Night You Said Yes">
+            <span class="occ-cat"><span aria-hidden="true">&#9679;</span> Landmarks</span>
+            <h3>Eiffel Tower Esplanade</h3>
+            <p>Mark an engagement or turning point at a world icon.</p>
+            <span class="occ-action">Load into studio</span>
+          </button>
+
+          <button type="button" class="occasion-card" data-preset-place="bistro" data-preset-occasion="Anniversary" data-preset-title="Table by the Window">
+            <span class="occ-cat"><span aria-hidden="true">&#9670;</span> Cafes and dining</span>
+            <h3>Café de Flore, Paris</h3>
+            <p>Preserve a first-date table, birthday toast or neighbourhood spot.</p>
+            <span class="occ-action">Load into studio</span>
+          </button>
+
+          <button type="button" class="occasion-card" data-preset-place="dubai" data-preset-occasion="Birthday" data-preset-title="Our Celebration Weekend">
+            <span class="occ-cat"><span aria-hidden="true">&#9650;</span> Culture and retail</span>
+            <h3>The Dubai Mall Promenade</h3>
+            <p>Gift a bustling promenade or weekend city landmark.</p>
+            <span class="occ-action">Load into studio</span>
+          </button>
+
+          <button type="button" class="occasion-card" data-preset-place="santorini" data-preset-occasion="Wedding" data-preset-title="Under the Aegean Sun">
+            <span class="occ-cat"><span aria-hidden="true">&#9679;</span> Destinations</span>
+            <h3>Oia Cliffside Overlook</h3>
+            <p>Keep a honeymoon coastline as an archival framed sheet.</p>
+            <span class="occ-action">Load into studio</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: EDITIONS / THE BILL OVER THE LAND (#editions)
+         ================================================================ -->
+    <section id="editions" class="furrow-band" aria-labelledby="editions-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="editions-heading">One registry, two formats</h2>
+          <p class="lead">Every entry includes permanent lookup verification and a choice of digital or framed presentation.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="bill-card">
+            <header class="bill-head">
+              <h3>Digital record sheet</h3>
+              <p class="bill-price num">$19 <span>one-time</span></p>
+            </header>
+            <ul class="ruled price-list">
+              <li>Symbolic registration of one available place</li>
+              <li>Custom title, dedication and optional photo</li>
+              <li>Three archival sheet layouts to pick from</li>
+              <li>Instant PNG download and portal lookup ID</li>
+            </ul>
+            <a href="#register" class="btn btn--secondary btn-block select-edition-link" data-edition="digital">Select digital sheet</a>
+          </article>
+
+          <article class="bill-card bill-card--tangerine">
+            <header class="bill-head bill-head--accent">
+              <div class="bill-head-top">
+                <h3>Printed and framed</h3>
+                <span class="status-tag">Most gifted</span>
+              </div>
+              <p class="bill-price num">$59 <span>one-time</span></p>
+            </header>
+            <ul class="ruled price-list">
+              <li>Everything in the digital record sheet</li>
+              <li>310 gsm archival cotton paper print</li>
+              <li>Solid timber frame with satin protective glass</li>
+              <li>Instant digital sheet while your print ships</li>
+            </ul>
+            <a href="#register" class="btn btn--primary btn-block select-edition-link" data-edition="framed">Select framed edition</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: OFFICIAL REGISTRY VERIFICATION (#verify)
+         ================================================================ -->
+    <section id="verify" class="furrow-band furrow-band--alt" aria-labelledby="verify-heading">
+      <div class="container verify-wrap">
+        <div class="verify-intro">
+          <h2 id="verify-heading">Verify a certificate</h2>
+          <p class="lead">Enter any Gift a Place reference code to confirm its registered place, coordinates and honoree.</p>
+
+          <form id="verify-form" class="verify-form" novalidate>
+            <div class="field-box verify-field-box">
+              <label for="verify-id-input">Reference code</label>
+              <input
+                id="verify-id-input"
+                type="text"
+                placeholder="GAP-2026-8419"
+                autocomplete="off"
+                class="num"
+              >
+            </div>
+            <button type="submit" class="btn btn--primary">Verify</button>
+          </form>
+
+          <div class="sample-ids">
+            <span>Sample records:</span>
+            <button type="button" class="sample-chip num" data-verify-id="GAP-2026-8419">GAP-2026-8419</button>
+            <button type="button" class="sample-chip num" data-verify-id="GAP-2026-3092">GAP-2026-3092</button>
+            <button type="button" class="sample-chip" data-verify-id="GAP-0000-FAKE">Invalid test</button>
+          </div>
+        </div>
+
+        <div class="notebook-well">
+          <div id="verify-result" class="sheet verify-result" aria-live="polite">
+            <div class="verify-placeholder">
+              <h3>Lookup sheet ready</h3>
+              <p>Enter a verification ID or select a sample record to inspect its registry dossier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: RULED FAQ ROWS (#faq)
+         ================================================================ -->
+    <section id="faq" class="furrow-band" aria-labelledby="faq-heading">
+      <div class="container faq-split">
+        <div class="faq-head">
+          <h2 id="faq-heading">Common questions</h2>
+          <p class="lead">How symbolic location entries are kept and verified.</p>
+        </div>
+
+        <div class="ruled faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Is a Gift a Place registration a legal deed or property title?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>No. Like symbolic star-naming, Gift a Place creates a sentimental keepsake record inside our private registry without conferring real estate, land rights or airspace ownership.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can the same geographical place be registered twice?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Each curated spot or exact coordinate record is reserved once in our registry. The survey map shows straight away whether a spot is open or already claimed.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can I add my own restaurant, cafe or custom coordinates?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Yes. Search any cafe, shopping promenade or landmark by name, or click directly on the survey map to place your own pin and name the spot.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How quickly are digital sheets and framed prints delivered?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Digital certificates and active verification codes are generated immediately on completion, and framed archival prints ship with an instant digital copy included.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       FOOTER (Furrow Colophon & Registry Mast)
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="Gift a Place home">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="1.5"/>
+            <path d="M18 8C13.8 8 10.5 11.3 10.5 15.4C10.5 20.8 18 28 18 28C18 28 25.5 20.8 25.5 15.4C25.5 11.3 22.2 8 18 8Z" fill="var(--color-accent)"/>
+            <circle cx="18" cy="15.2" r="3" fill="var(--color-paper)"/>
+          </svg>
+          <span class="brand-name">Gift a Place</span>
+        </a>
+        <p>Symbolic location gifting and archival keepsake certificates.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Registry</h3>
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#register">Survey map</a></li>
+          <li><a href="#editions">Editions</a></li>
+          <li><a href="#verify">Verify ID</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Occasions</h3>
+        <ul>
+          <li><a href="#occasions">Anniversaries</a></li>
+          <li><a href="#occasions">Engagements</a></li>
+          <li><a href="#occasions">Birthdays</a></li>
+          <li><a href="#occasions">Travel keepsakes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Notice</h3>
+        <p class="footer-note">Registrations are symbolic commemorative records in the Gift a Place ledger and confer no legal property rights.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Gift a Place Registry, <span id="footer-year" class="num">2026</span></p>
+      <p>Hero travel photography via Unsplash</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
