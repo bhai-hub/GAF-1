@@ -7,147 +7,147 @@
   'use strict';
 
   // ------------------------------------------------------------------------
-  // 1. Curated Places & Registry Seed Data
+  // 1. Curated Occasions & Registry Seed Data
   // ------------------------------------------------------------------------
   const CURATED_PLACES = [
     {
-      id: 'eiffel',
-      name: 'Eiffel Tower Esplanade',
-      city: 'Paris, France',
-      category: 'Landmark',
+      id: 'birthday-party',
+      name: 'Birthday Party',
+      city: 'Birthday Celebration',
+      category: 'Birthday',
       lat: 48.8584,
       lon: 2.2945,
       available: true
     },
     {
-      id: 'bistro',
-      name: 'Café de Flore',
-      city: 'Paris, France',
-      category: 'Restaurant',
-      lat: 48.854,
-      lon: 2.3327,
-      available: true
-    },
-    {
-      id: 'central-park',
-      name: 'Bethesda Terrace, Central Park',
-      city: 'New York, USA',
-      category: 'Landmark',
+      id: 'baby-shower',
+      name: 'Baby Shower',
+      city: 'Family & Baby',
+      category: 'Family',
       lat: 40.7743,
       lon: -73.9708,
       available: true
     },
     {
-      id: 'trevi',
-      name: 'Trevi Fountain Steps',
-      city: 'Rome, Italy',
-      category: 'Landmark',
+      id: 'wedding-day',
+      name: 'Wedding Day',
+      city: 'Weddings & Love',
+      category: 'Wedding',
+      lat: 36.4618,
+      lon: 25.3753,
+      available: true
+    },
+    {
+      id: 'graduation',
+      name: 'Graduation Day',
+      city: 'Academic Milestone',
+      category: 'Milestone',
+      lat: 51.5117,
+      lon: -0.1232,
+      available: true
+    },
+    {
+      id: 'newborn-welcome',
+      name: 'Newborn Welcome',
+      city: 'Hospital & Nursery',
+      category: 'Family',
       lat: 41.9009,
       lon: 12.4833,
       available: false,
       claimedId: 'GAP-2026-3092'
     },
     {
-      id: 'santorini',
-      name: 'Oia Cliffside Overlook',
-      city: 'Santorini, Greece',
-      category: 'Destination',
-      lat: 36.4618,
-      lon: 25.3753,
+      id: 'engagement-night',
+      name: 'Engagement Night',
+      city: 'Weddings & Love',
+      category: 'Wedding',
+      lat: 48.854,
+      lon: 2.3327,
       available: true
     },
     {
-      id: 'dubai',
-      name: 'The Dubai Mall Promenade',
-      city: 'Dubai, UAE',
-      category: 'Shopping',
-      lat: 25.1972,
-      lon: 55.2796,
-      available: true
-    },
-    {
-      id: 'jules-verne',
-      name: 'Le Jules Verne Terrace',
-      city: 'Paris, France',
-      category: 'Restaurant',
-      lat: 48.8582,
-      lon: 2.2945,
+      id: 'retirement-toast',
+      name: 'Retirement Toast',
+      city: 'Career Milestone',
+      category: 'Milestone',
+      lat: 35.6586,
+      lon: 139.7454,
       available: false,
       claimedId: 'GAP-2026-5174'
     },
     {
-      id: 'kyoto',
-      name: 'Arashiyama Bamboo Grove',
-      city: 'Kyoto, Japan',
-      category: 'Destination',
-      lat: 35.0168,
-      lon: 135.6713,
-      available: true
-    },
-    {
-      id: 'london',
-      name: 'Covent Garden Piazza',
-      city: 'London, UK',
-      category: 'Shopping',
-      lat: 51.5117,
-      lon: -0.1232,
-      available: true
-    },
-    {
-      id: 'sydney',
-      name: 'Sydney Harbour Forecourt',
-      city: 'Sydney, Australia',
-      category: 'Destination',
+      id: 'first-birthday',
+      name: 'First Birthday',
+      city: 'Childhood Milestone',
+      category: 'Birthday',
       lat: -33.8568,
       lon: 151.2153,
       available: true
     },
     {
-      id: 'rio',
-      name: 'Ipanema Sunset Point',
-      city: 'Rio de Janeiro, Brazil',
-      category: 'Destination',
+      id: 'housewarming',
+      name: 'Housewarming',
+      city: 'First Home Key',
+      category: 'Milestone',
+      lat: 35.0168,
+      lon: 135.6713,
+      available: true
+    },
+    {
+      id: 'sweet-sixteen',
+      name: 'Sweet Sixteen',
+      city: 'Birthday Celebration',
+      category: 'Birthday',
       lat: -22.9868,
       lon: -43.205,
       available: true
     },
     {
-      id: 'singapore',
-      name: 'Gardens by the Bay Marina',
-      city: 'Singapore',
-      category: 'Landmark',
+      id: 'anniversary-toast',
+      name: 'Anniversary Toast',
+      city: 'Weddings & Love',
+      category: 'Wedding',
+      lat: 25.1972,
+      lon: 55.2796,
+      available: true
+    },
+    {
+      id: 'family-reunion',
+      name: 'Family Reunion',
+      city: 'Generations Gathered',
+      category: 'Family',
       lat: 1.2816,
       lon: 103.8636,
       available: true
     }
   ];
 
-  // Lookup coordinates for common searched custom destinations
+  // Lookup coordinates for common searched custom human occasions
   const KNOWN_SEARCH_COORDS = {
-    'taj mahal': { city: 'Agra, India', lat: 27.1751, lon: 78.0421, category: 'Landmark' },
-    'colosseum': { city: 'Rome, Italy', lat: 41.8902, lon: 12.4922, category: 'Landmark' },
-    'golden gate': { city: 'San Francisco, USA', lat: 37.8199, lon: -122.4783, category: 'Landmark' },
-    'machu picchu': { city: 'Cusco Region, Peru', lat: -13.1631, lon: -72.545, category: 'Destination' },
-    'venice': { city: 'Veneto, Italy', lat: 45.4408, lon: 12.3155, category: 'Destination' },
-    'tokyo tower': { city: 'Tokyo, Japan', lat: 35.6586, lon: 139.7454, category: 'Landmark' },
-    'harrods': { city: 'London, UK', lat: 51.4994, lon: -0.1632, category: 'Shopping' },
-    'cape town': { city: 'Western Cape, South Africa', lat: -33.9249, lon: 18.4241, category: 'Destination' }
+    'birthday': { city: 'Birthday Celebration', lat: 48.8584, lon: 2.2945, category: 'Birthday' },
+    'baby shower': { city: 'Family & Baby', lat: 40.7743, lon: -73.9708, category: 'Family' },
+    'wedding': { city: 'Weddings & Love', lat: 36.4618, lon: 25.3753, category: 'Wedding' },
+    'graduation': { city: 'Academic Milestone', lat: 51.5117, lon: -0.1232, category: 'Milestone' },
+    'housewarming': { city: 'New Home Milestone', lat: 35.0168, lon: 135.6713, category: 'Milestone' },
+    'retirement': { city: 'Career Milestone', lat: 35.6586, lon: 139.7454, category: 'Milestone' },
+    'anniversary': { city: 'Weddings & Love', lat: 25.1972, lon: 55.2796, category: 'Wedding' },
+    'family reunion': { city: 'Generations Gathered', lat: 1.2816, lon: 103.8636, category: 'Family' }
   };
 
   const SEED_CERTIFICATES = {
     'GAP-2026-8419': {
       id: 'GAP-2026-8419',
-      placeName: 'Bow Bridge, Central Park',
-      city: 'New York, USA',
-      lat: 40.7758,
-      lon: -73.9718,
-      category: 'Landmark',
-      honoree: 'Clara & Julian',
+      placeName: 'Candlelight 25th Birthday',
+      city: 'Birthday Celebration',
+      lat: 48.8584,
+      lon: 2.2945,
+      category: 'Birthday',
+      honoree: 'Sophia Alverez',
       giftedBy: 'Julian Vance',
       regFor: 'loved-one',
-      occasion: '5th Anniversary',
-      title: 'Where an Autumn Walk Turned Into Forever',
-      description: 'Under the golden trees of Central Park, we promised every October would bring us back here.',
+      occasion: 'Birthday Party',
+      title: 'Twenty Five Candles Around Our Table',
+      description: 'Surrounded by warm candles, joyful laughter and everyone who loves you most.',
       template: 'ivory',
       edition: 'framed',
       issuedDate: 'October 14, 2026',
@@ -155,17 +155,17 @@
     },
     'GAP-2026-3092': {
       id: 'GAP-2026-3092',
-      placeName: 'Trevi Fountain Steps',
-      city: 'Rome, Italy',
+      placeName: 'Newborn Welcome',
+      city: 'Hospital & Nursery',
       lat: 41.9009,
       lon: 12.4833,
-      category: 'Landmark',
-      honoree: 'Elena Moretti',
-      giftedBy: 'Marco Moretti',
+      category: 'Family',
+      honoree: 'Baby Noah',
+      giftedBy: 'Elena & Marco Moretti',
       regFor: 'loved-one',
-      occasion: 'Wedding',
-      title: 'Three Coins, One Lifetime',
-      description: 'Our wish in Rome came true twice over. Forever yours.',
+      occasion: 'Baby Shower',
+      title: 'Welcome Home Little Noah',
+      description: 'Soft blankets, afternoon wishes and our warmest welcome before you even arrive.',
       template: 'blush',
       edition: 'framed',
       issuedDate: 'September 03, 2026',
@@ -173,17 +173,17 @@
     },
     'GAP-2026-5174': {
       id: 'GAP-2026-5174',
-      placeName: 'Le Jules Verne Terrace',
-      city: 'Paris, France',
-      lat: 48.8582,
-      lon: 2.2945,
-      category: 'Restaurant',
+      placeName: 'Retirement Toast',
+      city: 'Career Milestone',
+      lat: 35.6586,
+      lon: 139.7454,
+      category: 'Milestone',
       honoree: 'Nadia Laurent',
       giftedBy: 'Self-Registered',
       regFor: 'self',
-      occasion: 'Milestone',
-      title: 'A Toast Above Paris',
-      description: 'Celebrating ten years of courage, travel, and choosing joy.',
+      occasion: 'Retirement',
+      title: 'A New Chapter Begins',
+      description: 'Celebrating thirty years of dedication, mentorship and every unhurried morning ahead.',
       template: 'botanical',
       edition: 'digital',
       issuedDate: 'November 18, 2026',
@@ -193,11 +193,11 @@
 
   // Sample SVG Data-URI memory vignettes for instant preview testing
   const PRESET_PHOTOS = {
-    paris: createVignetteDataUrl('#720026', '#FFB3C6', '#0D1B2A', 'Evening Skyline'),
-    coast: createVignetteDataUrl('#606C38', '#FFE5EC', '#1B263B', 'Coastal Horizon')
+    paris: createVignetteDataUrl('#720026', '#FFB3C6', '#0D1B2A', 'Candlelight Table'),
+    coast: createVignetteDataUrl('#606C38', '#FFE5EC', '#1B263B', 'Garden Gathering')
   };
 
-  const STORAGE_KEY = 'gift_a_place_registry_v1';
+  const STORAGE_KEY = 'gift_a_place_registry_v2';
 
   // ------------------------------------------------------------------------
   // 2. State
@@ -629,10 +629,10 @@
         group.appendChild(halo);
       }
 
-      // Furrow 3 geometric pin markers: disc (Landmark), diamond (Restaurant), triangle (Destination/Shopping)
+      // Furrow 3 geometric pin markers: disc (Birthday), diamond (Family), triangle (Wedding/Milestone)
       let marker;
       const sz = isSelected ? 7.5 : 5.5;
-      if (place.category === 'Restaurant') {
+      if (place.category === 'Family') {
         marker = document.createElementNS(ns, 'polygon');
         marker.setAttribute('points', [
           pt.x + ',' + (pt.y - sz),
@@ -640,7 +640,7 @@
           pt.x + ',' + (pt.y + sz),
           (pt.x - sz) + ',' + pt.y
         ].join(' '));
-      } else if (place.category === 'Destination' || place.category === 'Shopping') {
+      } else if (place.category === 'Wedding' || place.category === 'Milestone') {
         marker = document.createElementNS(ns, 'polygon');
         marker.setAttribute('points', [
           pt.x + ',' + (pt.y - sz),
@@ -713,7 +713,7 @@
 
   function renderPlacesDirectory() {
     const places = getFilteredPlaces();
-    dom.placesCount.textContent = places.length + (places.length === 1 ? ' place' : ' places');
+    dom.placesCount.textContent = places.length + (places.length === 1 ? ' occasion' : ' occasions');
     dom.placesList.innerHTML = '';
 
     places.forEach(function (place) {
@@ -746,7 +746,7 @@
     const place = state.selectedPlace;
     const coordStr = formatCoords(place.lat, place.lon);
     dom.liveCoordReadout.textContent = coordStr;
-    dom.selectedCategoryTag.textContent = place.category || 'Custom spot';
+    dom.selectedCategoryTag.textContent = place.category || 'Custom occasion';
     dom.selectedPlaceTitle.textContent = place.name;
     dom.selectedPlaceMeta.textContent = place.city + ', ' + coordStr;
 
@@ -755,7 +755,7 @@
       dom.statusPill.className = 'status-tag is-green';
       dom.statusPill.textContent = 'Available';
       dom.selectedPlaceNote.textContent =
-        'This location is open for symbolic registration in your name or a loved one\u2019s name.';
+        'This occasion entry is open for symbolic registration in your name or a loved one\u2019s name.';
     } else {
       dom.availabilityBanner.className = 'entry status-banner status-error';
       dom.statusPill.className = 'status-tag is-error';
@@ -763,10 +763,10 @@
       const rec = place.claimedId ? registry[place.claimedId] : findClaimedRecordByName(place.name);
       if (rec) {
         dom.selectedPlaceNote.textContent =
-          'Registered in honour of ' + rec.honoree + ' (' + rec.id + '). Pick an open spot or pin nearby on the survey.';
+          'Registered in honour of ' + rec.honoree + ' (' + rec.id + '). Pick an open occasion or add a custom pin.';
       } else {
         dom.selectedPlaceNote.textContent =
-          'This location has already been symbolically claimed. Please select another spot.';
+          'This occasion has already been symbolically claimed. Please select another occasion.';
       }
     }
 
@@ -795,7 +795,7 @@
       id: 'custom-' + Date.now(),
       name: name,
       city: city,
-      category: category || 'Custom Place',
+      category: category || 'Custom Occasion',
       lat: lat,
       lon: lon,
       available: !existingClaim,
@@ -815,7 +815,7 @@
     e.preventDefault();
     const query = dom.searchInput.value.trim();
     if (!query) {
-      showFormFeedback('Please enter a landmark, restaurant, mall, or destination name to check availability.', 'error');
+      showFormFeedback('Please enter an occasion such as birthday party, baby shower, wedding, or graduation.', 'error');
       dom.searchInput.focus();
       return;
     }
@@ -840,7 +840,7 @@
       return;
     }
 
-    // 3. Match against known global landmark dictionary or assign clean deterministic coords
+    // 3. Match against known human occasions dictionary or assign clean deterministic coords
     const knownKey = Object.keys(KNOWN_SEARCH_COORDS).find(function (k) {
       return qLower.includes(k);
     });
@@ -857,7 +857,7 @@
     }
     const lat = Number((((hash % 9000) / 100) - 35).toFixed(4));
     const lon = Number(((((hash * 7) % 30000) / 100) - 150).toFixed(4));
-    selectCustomLocation(query, 'Custom Selected Place', 'Custom Place', lat, lon);
+    selectCustomLocation(query, 'Personal Milestone', 'Custom Occasion', lat, lon);
   }
 
   function handleMapClick(e) {
@@ -867,8 +867,8 @@
     const coords = svgToLatLon(relX, relY);
 
     const searchDraft = dom.searchInput.value.trim();
-    const label = searchDraft || 'Pinned Meaningful Spot';
-    selectCustomLocation(label, 'Selected Map Coordinates', 'Custom Place', coords.lat, coords.lon);
+    const label = searchDraft || 'Pinned Special Occasion';
+    selectCustomLocation(label, 'Custom Celebration Chapter', 'Custom Occasion', coords.lat, coords.lon);
   }
 
   function updateCategoryButtons() {
@@ -904,8 +904,8 @@
     const honoree = dom.honoreeInput.value.trim() || 'Sophia Alverez';
     const gifter = dom.gifterInput.value.trim() || 'Someone Who Loves You';
     const occasion = dom.occasionSelect.value;
-    const title = dom.memoryTitleInput.value.trim() || 'Where Our Story Began';
-    const desc = dom.memoryDescInput.value.trim() || 'A meaningful place preserved forever in our symbolic registry.';
+    const title = dom.memoryTitleInput.value.trim() || 'Wishes Around the Birthday Table';
+    const desc = dom.memoryDescInput.value.trim() || 'A special human occasion preserved forever in our symbolic registry.';
     const tpl = getSelectedRadioValue('template', 'ivory');
     const edition = getSelectedRadioValue('edition', 'digital');
 
@@ -1000,7 +1000,7 @@
 
     if (!state.selectedPlace.available) {
       showFormFeedback(
-        'The selected location ("' + state.selectedPlace.name + '") is already registered. Please select an available place or click an open point on the map.',
+        'The selected occasion ("' + state.selectedPlace.name + '") is already registered. Please select an open occasion or click a point on the survey.',
         'error'
       );
       return;
@@ -1104,7 +1104,7 @@
         ? 'Self-Registered'
         : (dom.gifterInput.value.trim() || 'Someone Special'),
       occasion: dom.occasionSelect.value,
-      title: dom.memoryTitleInput.value.trim() || 'Where Our Story Began',
+      title: dom.memoryTitleInput.value.trim() || 'Wishes Around the Birthday Table',
       description: dom.memoryDescInput.value.trim() || '',
       template: getSelectedRadioValue('template', 'ivory'),
       issuedDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
@@ -1426,7 +1426,7 @@
     dom.applyCustomNameBtn.addEventListener('click', function () {
       const customName = dom.customRenameInput.value.trim();
       if (!customName) {
-        showFormFeedback('Please enter a name for your custom location.', 'error');
+        showFormFeedback('Please enter a name for your custom occasion.', 'error');
         return;
       }
       selectCustomLocation(
@@ -1556,7 +1556,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 11. Halo Ring 3D Hero (Pure JS + WebGL + Unsplash Tourism & Travel Assets)
+  // 11. Halo Ring 3D Hero (Pure JS + WebGL + Unsplash Human Celebration Assets)
   // ------------------------------------------------------------------------
   function initHaloRingHero() {
     const root = document.getElementById('halo-hero');
@@ -1576,34 +1576,34 @@
       'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80';
 
     const TRAVEL_CARDS = [
-      { title: 'Eiffel Tower', sub: 'Paris, France', url: 'https://images.unsplash.com/photo-1436637706755-81d219b36e29?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Oia Sunset', sub: 'Santorini, Greece', url: 'https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Kyoto Shrines', sub: 'Kyoto, Japan', url: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Taj Mahal', sub: 'Agra, India', url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Grand Canal', sub: 'Venice, Italy', url: 'https://images.unsplash.com/photo-1557438637-078c183fe438?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Colosseum', sub: 'Rome, Italy', url: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Overwater Lagoon', sub: 'Maldives', url: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Balloon Valley', sub: 'Cappadocia, Turkey', url: 'https://images.unsplash.com/photo-1456846602846-65c937210b50?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Brooklyn Bridge', sub: 'New York, USA', url: 'https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Opera Harbour', sub: 'Sydney, Australia', url: 'https://images.unsplash.com/photo-1524820197278-540916411e20?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Westminster', sub: 'London, UK', url: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Glacier Falls', sub: 'Iceland', url: 'https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Alpine Ridge', sub: 'Swiss Alps', url: 'https://images.unsplash.com/photo-1682936496532-00429ddd7b6b?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Bali Terraces', sub: 'Bali, Indonesia', url: 'https://images.unsplash.com/photo-1712213248719-aade0e02a591?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Champ de Mars', sub: 'Paris, France', url: 'https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Aegean Cliffs', sub: 'Santorini, Greece', url: 'https://images.unsplash.com/photo-1498503403619-e39e4ff390fe?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Andes Citadel', sub: 'Machu Picchu, Peru', url: 'https://images.unsplash.com/photo-1415804941191-bc0c3bbac10d?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Harbour Bridge', sub: 'Sydney, Australia', url: 'https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Shibuya Lights', sub: 'Tokyo, Japan', url: 'https://images.unsplash.com/photo-1609839374950-34ddba899bfe?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Thames Spire', sub: 'London, UK', url: 'https://images.unsplash.com/photo-1454793147212-9e7e57e89a4f?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Seine Golden Hour', sub: 'Paris, France', url: 'https://images.unsplash.com/photo-1583265266785-aab9e443ee68?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Dolomite Peaks', sub: 'Northern Italy', url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Fairy Chimneys', sub: 'Cappadocia, Turkey', url: 'https://images.unsplash.com/photo-1712569838375-27b4eb58d05f?auto=format&fit=crop&w=450&h=800&q=75' },
-      { title: 'Sierra Valley', sub: 'California, USA', url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=450&h=800&q=75' }
+      { title: 'Birthday Party', sub: 'Warm Wishes', url: 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Baby Shower', sub: 'Welcome Little One', url: 'https://images.unsplash.com/photo-1632433794889-1e7c5850c245?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Wedding Day', sub: 'Two Lives United', url: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Graduation Day', sub: 'Class Honors', url: 'https://images.unsplash.com/photo-1750032467505-4fe00a442b0b?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'First Birthday', sub: 'Year One Milestone', url: 'https://images.unsplash.com/photo-1545696563-af8f6ec2295a?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Newborn Welcome', sub: 'First Days Home', url: 'https://images.unsplash.com/photo-1610122748290-38e6bd090901?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Engagement', sub: 'The Proposal Night', url: 'https://images.unsplash.com/photo-1768932080519-3ebd5a81d090?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Anniversary Toast', sub: 'Years Together', url: 'https://images.unsplash.com/photo-1566325645218-73b67fd824a2?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Sweet Sixteen', sub: 'Milestone Birthday', url: 'https://images.unsplash.com/photo-1727877033523-7cd49318bb6e?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Naming Ceremony', sub: 'A Name Given', url: 'https://images.unsplash.com/photo-1643391104062-4996ede18992?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Bridal Shower', sub: 'Before the Vows', url: 'https://images.unsplash.com/photo-1773370812326-0ccc681834bf?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Housewarming', sub: 'First Front Door', url: 'https://images.unsplash.com/photo-1783125127105-80b331b6d031?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Surprise Party', sub: 'Friends Gathered', url: 'https://images.unsplash.com/photo-1531956531700-dc0ee0f1f9a5?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Hospital Arrival', sub: 'Day One Memory', url: 'https://images.unsplash.com/photo-1773947667417-0b85d630b1f1?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Wedding Reception', sub: 'First Dance', url: 'https://images.unsplash.com/photo-1756871235266-7fcf9384f957?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Retirement Toast', sub: 'Work Well Done', url: 'https://images.unsplash.com/photo-1770135005669-0094609c733e?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Gift Exchange', sub: 'Shared Keepsakes', url: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Silver Jubilee', sub: 'Twenty Five Years', url: 'https://images.unsplash.com/photo-1755677173625-0d54dba6a20b?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'College Honors', sub: 'Cap and Gown', url: 'https://images.unsplash.com/photo-1782824347258-ad1ed0a893d7?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Family Reunion', sub: 'All Generations', url: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Mother\u2019s Day', sub: 'Gratitude & Blooms', url: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Kids Party', sub: 'Laughter & Cake', url: 'https://images.unsplash.com/photo-1519869491916-8ca6f615d6bd?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Evening Sparklers', sub: 'New Year Toast', url: 'https://images.unsplash.com/photo-1516799946559-464579a81a7a?auto=format&fit=crop&w=450&h=800&q=75' },
+      { title: 'Golden Jubilee', sub: 'Fifty Years', url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=450&h=800&q=75' }
     ];
 
     const HERO_STATS = [
-      { value: 180, decimals: 0, suffix: '+' },
+      { value: 48, decimals: 0, suffix: '+' },
       { value: 24.8, decimals: 1, suffix: 'K' },
       { value: 100, decimals: 0, suffix: '%' }
     ];
